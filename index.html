@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tessera.ink — тату-мастер Анастасия, Астана</title>
+<meta name="description" content="Тату-мастер Анастасия, Астана. Эскизы, работы, цены, запись через Telegram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Bitter:wght@400;500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="star" viewBox="0 0 24 24"><path d="M12 0 L13.4 10.6 L24 12 L13.4 13.4 L12 24 L10.6 13.4 L0 12 L10.6 10.6 Z" fill="currentColor"/></symbol>
+<symbol id="tg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></g></symbol>
+<symbol id="ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></g></symbol></defs></svg>
+
+<section id="top" class="hero">
+  <nav class="nav"><a href="#sales" data-sales-link>Акции</a><a href="#gallery">Галерея</a><a href="#prices">Цены</a><a href="#care">Уход</a><a href="#contacts">Контакты</a></nav>
+  <div class="hero-body">
+    <div class="hero-title"><i></i><h1 data-f="alias">Tessera.ink</h1></div>
+    <p data-f="tagline">Анастасия — тату-мастер в Астане</p>
+    <a class="btn btn-line" data-tg href="#contacts"><svg width="18" height="18"><use href="#tg"/></svg>Записаться в Telegram</a>
+  </div>
+</section>
+
+<section id="sales" class="light" hidden>
+  <div class="sales-wrap">
+    <span class="deco small" style="left:32px;top:28px">(акции)</span>
+    <span class="deco small" style="right:32px;top:28px">(01.)</span>
+    <span class="deco vert" style="left:40px;bottom:40px;font-size:13px">Акции [01.]</span>
+    <span class="deco script" style="right:36px;bottom:30px;font-size:30px" data-f="alias">Tessera.ink</span>
+    <i class="deco" style="left:8%;top:50%;width:9%;height:1px;background:#0E0E0E;opacity:.6"></i>
+    <i class="deco" style="right:8%;top:50%;width:9%;height:1px;background:#0E0E0E;opacity:.6"></i>
+    <svg class="deco" width="26" height="26" style="left:12%;top:22%"><use href="#star"/></svg>
+    <svg class="deco" width="14" height="14" style="left:18%;top:30%;opacity:.7"><use href="#star"/></svg>
+    <svg class="deco" width="20" height="20" style="right:13%;top:70%"><use href="#star"/></svg>
+    <svg class="deco" width="12" height="12" style="right:19%;top:62%;opacity:.7"><use href="#star"/></svg>
+    <svg class="deco" width="16" height="16" style="right:16%;top:24%;color:var(--accent)"><use href="#star"/></svg>
+    <img class="deco" src="img/lace.png" alt="" style="left:3%;bottom:16px;width:150px;mix-blend-mode:multiply;opacity:.55;transform:rotate(180deg)">
+    <img class="deco" src="img/lace.png" alt="" style="right:3%;top:16px;width:150px;mix-blend-mode:multiply;opacity:.55">
+    <button class="envelope" id="openSales" aria-label="Открыть акции"><div class="paper"></div><img src="img/envelope.png" alt=""><span>Акция</span></button>
+  </div>
+  <div class="modal" id="salesModal" role="dialog" aria-modal="true" aria-label="Акции">
+    <div class="modal-box">
+      <button class="modal-close" data-close aria-label="Закрыть">×</button>
+      <div id="salesList" style="width:100%"></div>
+      <a class="btn btn-fill" data-tg data-close href="#contacts" style="margin-top:10px">Записаться по акции</a>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="dark">
+  <div class="wrap">
+    <div class="lace-div"><i></i><img src="img/lace.png" alt=""><i></i></div>
+    <div class="gal-head"><h2 class="h2">Галерея<svg class="star" style="color:var(--accent)"><use href="#star"/></svg></h2><div class="tabs" id="tabs"></div></div>
+    <div class="cats" id="cats"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="prices" class="light">
+  <div class="wrap">
+    <div class="lace-div"><i></i><img src="img/lace.png" alt=""><i></i></div>
+    <div class="row">
+      <div class="side"><h2 class="h2">Цены<svg class="star" style="color:var(--accent)"><use href="#star"/></svg></h2><p class="note" data-f="price_note"></p></div>
+      <div class="main" id="priceList"></div>
+    </div>
+  </div>
+</section>
+
+<section id="care" class="dark">
+  <div class="wrap">
+    <div class="lace-div"><i></i><img src="img/lace.png" alt=""><i></i></div>
+    <h2 class="h2">Важно знать<svg class="star" style="color:var(--accent)"><use href="#star"/></svg></h2>
+    <div class="info" id="info"></div>
+  </div>
+</section>
+
+<section id="contacts" class="light">
+  <div class="wrap">
+    <div class="lace-div"><i></i><img src="img/lace.png" alt=""><i></i></div>
+    <div class="row contacts">
+      <div class="side">
+        <h2 class="h2">Контакты<svg class="star" style="color:var(--accent)"><use href="#star"/></svg></h2>
+        <span class="serif" style="font-size:24px"><span data-f="city">Астана</span><span data-f="address" data-prefix=", "></span></span>
+        <span class="serif" style="font-size:18px;white-space:pre-line" data-f="hours"></span>
+        <a class="btn btn-fill" data-tg href="#contacts" style="align-self:flex-start"><svg width="18" height="18"><use href="#tg"/></svg>Записаться в Telegram</a>
+        <a class="ig" data-ig hidden target="_blank" rel="noopener"><svg width="20" height="20"><use href="#ig"/></svg><span style="display:flex;flex-direction:column;gap:2px"><span class="small">(instagram)</span><span class="serif" style="font-size:18px" data-ig-name></span></span></a>
+      </div>
+      <div class="map"><iframe id="map" title="Карта" loading="lazy"></iframe><span class="vert" data-f="city">Астана</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="dark"><div class="wrap">
+  <span class="script" style="font-size:34px;color:var(--white)" data-f="alias">Tessera.ink</span>
+  <span style="display:flex;gap:24px;align-items:center"><a data-ig hidden target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;color:var(--white)"><svg width="20" height="20"><use href="#ig"/></svg><span data-ig-name></span></a><a href="admin.html">Вход для мастера</a></span>
+</div></footer>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
