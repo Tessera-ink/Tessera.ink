@@ -33,10 +33,19 @@
     $('#loginMsg').textContent = 'Если такая почта есть, письмо со ссылкой уже отправлено';
   });
   $('#logout').addEventListener('click', async () => { await db.auth.signOut(); location.reload(); });
-  db.auth.onAuthStateChange(async (event) => {
-    if (event === 'PASSWORD_RECOVERY') {
-      const p = prompt('Новый пароль (не короче 8 символов):');
-      if (p) { const { error } = await db.auth.updateUser({ password: p }); toast(error ? 'Не удалось сменить пароль' : 'Пароль изменён'); }
+  async function askNewPassword(title) {
+    const p = prompt(title + '\nНовый пароль (не короче 8 символов):');
+    if (!p) return;
+    if (p.length < 8) { toast('Пароль слишком короткий'); return; }
+    const { error } = await db.auth.updateUser({ password: p });
+    toast(error ? 'Не удалось сменить пароль: ' + error.message : 'Пароль изменён');
+  }
+  $('#changePass').addEventListener('click', () => askNewPassword('Смена пароля.'));
+  // Ссылка из письма-приглашения или «забыли пароль»: сразу предложить задать пароль
+  const fromEmailLink = /type=(invite|recovery)/.test(location.hash);
+  db.auth.onAuthStateChange((event) => {
+    if (event === 'PASSWORD_RECOVERY' || (event === 'SIGNED_IN' && fromEmailLink)) {
+      setTimeout(() => askNewPassword('Придумайте свой пароль для входа в админку.'), 300);
     }
   });
 
