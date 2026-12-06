@@ -83,3 +83,8 @@ drop policy if exists "photos admin write" on storage.objects;
 create policy "photos public read" on storage.objects for select using (bucket_id = 'photos');
 create policy "photos admin write" on storage.objects for all to authenticated
   using (bucket_id = 'photos') with check (bucket_id = 'photos');
+
+-- Права для ролей сайта (в новых проектах Supabase их нужно выдавать явно)
+grant usage on schema public to anon, authenticated;
+grant select on settings, tabs, categories, photos, prices, sales, info to anon, authenticated;
+grant insert, update, delete on settings, tabs, categories, photos, prices, sales, info to authenticated;
