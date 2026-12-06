@@ -43,8 +43,10 @@
   $('#changePass').addEventListener('click', () => askNewPassword('Смена пароля.'));
   // Ссылка из письма-приглашения или «забыли пароль»: сразу предложить задать пароль
   const fromEmailLink = /type=(invite|recovery)/.test(location.hash);
+  let asked = false;
   db.auth.onAuthStateChange((event) => {
-    if (event === 'PASSWORD_RECOVERY' || (event === 'SIGNED_IN' && fromEmailLink)) {
+    if (!asked && (event === 'PASSWORD_RECOVERY' || (event === 'SIGNED_IN' && fromEmailLink))) {
+      asked = true;
       setTimeout(() => askNewPassword('Придумайте свой пароль для входа в админку.'), 300);
     }
   });
